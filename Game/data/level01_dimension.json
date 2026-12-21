@@ -1,0 +1,924 @@
+{
+ "id": "level01_dimension",
+ "title": "Level 01 \u00b7 Dimension",
+ "notes": "Full song: bars 1-88 of Dimension (about 3 min at reference pace). Distances are metres along the centre line; s = 0 is the start line. Turn degrees: + = left. Any position can be a number or {\"segment\": name, \"at\": 0..1}.",
+ "music": {
+  "title": "Dimension",
+  "artist": "Creo",
+  "license": "CC BY 4.0",
+  "source": "https://www.newgrounds.com/audio/listen/709578",
+  "file": "res://audio/Dimension.mp3",
+  "gain_db": -10.0,
+  "bpm": 115.0,
+  "beats_per_bar": 4,
+  "first_downbeat_seconds": 0.02,
+  "loop": true
+ },
+ "reference_speed": 82.5,
+ "reference_finish_beat": 348,
+ "cues": [
+  {
+   "beat": 0,
+   "event": "intro",
+   "once_per_race": true
+  },
+  {
+   "beat": 32,
+   "event": "build",
+   "once_per_race": true
+  },
+  {
+   "beat": 64,
+   "event": "bass_returns",
+   "once_per_race": true
+  },
+  {
+   "beat": 88,
+   "event": "riser",
+   "once_per_race": true
+  },
+  {
+   "beat": 96,
+   "event": "drop",
+   "once_per_race": true
+  },
+  {
+   "beat": 128,
+   "event": "phrase_33",
+   "once_per_race": true
+  },
+  {
+   "beat": 160,
+   "event": "phrase_41",
+   "once_per_race": true
+  },
+  {
+   "beat": 192,
+   "event": "phrase_49",
+   "once_per_race": true
+  },
+  {
+   "beat": 224,
+   "event": "breakdown",
+   "once_per_race": true
+  },
+  {
+   "beat": 248,
+   "event": "riser_2",
+   "once_per_race": true
+  },
+  {
+   "beat": 256,
+   "event": "drop_2",
+   "once_per_race": true
+  },
+  {
+   "beat": 288,
+   "event": "phrase_73",
+   "once_per_race": true
+  },
+  {
+   "beat": 320,
+   "event": "final_phrase",
+   "once_per_race": true
+  },
+  {
+   "beat": 352,
+   "event": "outro",
+   "once_per_race": true
+  }
+ ],
+ "cue_roles": {
+  "markers": "build",
+  "dim": "riser",
+  "reveal": "drop",
+  "breakdown": "breakdown",
+  "dim2": "riser_2",
+  "reveal2": "drop_2",
+  "final": "final_phrase"
+ },
+ "track": {
+  "width": 22.0,
+  "start_runup": 300.0,
+  "bank_gain_deg_per_curvature": 3500.0,
+  "max_bank_deg": 35.0,
+  "segments": [
+   {
+    "name": "start_straight",
+    "length": 260
+   },
+   {
+    "name": "right_a",
+    "length": 200,
+    "turn": -58.9
+   },
+   {
+    "name": "link_a",
+    "length": 70
+   },
+   {
+    "name": "left_a",
+    "length": 170,
+    "turn": 80.6
+   },
+   {
+    "name": "straight_a",
+    "length": 120
+   },
+   {
+    "name": "chicane_r",
+    "length": 120,
+    "turn": -40.2
+   },
+   {
+    "name": "chicane_l",
+    "length": 120,
+    "turn": 37.9
+   },
+   {
+    "name": "straight_b",
+    "length": 140
+   },
+   {
+    "name": "climb_left",
+    "length": 300,
+    "turn": 63.1,
+    "climb": 14
+   },
+   {
+    "name": "climb_right",
+    "length": 260,
+    "turn": -99.8,
+    "climb": 14
+   },
+   {
+    "name": "crest",
+    "length": 120,
+    "climb": 2
+   },
+   {
+    "name": "kicker_1",
+    "type": "ramp",
+    "length": 50,
+    "climb": 2
+   },
+   {
+    "name": "jump_1",
+    "type": "gap",
+    "length": 80,
+    "climb": -4
+   },
+   {
+    "name": "landing_1",
+    "length": 220,
+    "climb": -6
+   },
+   {
+    "name": "hairpin_right",
+    "length": 280,
+    "turn": -111.5
+   },
+   {
+    "name": "straight_c",
+    "length": 90
+   },
+   {
+    "name": "sweeper_left",
+    "length": 260,
+    "turn": 61.3,
+    "climb": -6
+   },
+   {
+    "name": "straight_d",
+    "length": 120
+   },
+   {
+    "name": "dip_right",
+    "length": 220,
+    "turn": -52.1,
+    "climb": -10
+   },
+   {
+    "name": "descent",
+    "length": 240,
+    "climb": -10
+   },
+   {
+    "name": "kink_left",
+    "length": 120,
+    "turn": 26.6
+   },
+   {
+    "name": "approach",
+    "length": 100
+   },
+   {
+    "name": "main_left",
+    "length": 420,
+    "turn": 162.9
+   },
+   {
+    "name": "exit_straight",
+    "length": 300
+   },
+   {
+    "name": "tight_right",
+    "length": 220,
+    "turn": -97.3
+   },
+   {
+    "name": "link_b",
+    "length": 40
+   },
+   {
+    "name": "s_left",
+    "length": 220,
+    "turn": 85.3,
+    "climb": 4
+   },
+   {
+    "name": "s_right",
+    "length": 200,
+    "turn": -83.4
+   },
+   {
+    "name": "pre_loop_1",
+    "length": 180
+   },
+   {
+    "name": "loop_1",
+    "type": "loop",
+    "radius": 30,
+    "lateral": 26
+   },
+   {
+    "name": "post_loop_1",
+    "length": 150
+   },
+   {
+    "name": "tunnel_a",
+    "length": 160,
+    "turn": 22.6
+   },
+   {
+    "name": "open_a",
+    "length": 80
+   },
+   {
+    "name": "tunnel_b",
+    "length": 160,
+    "turn": -27.9
+   },
+   {
+    "name": "open_b",
+    "length": 80
+   },
+   {
+    "name": "tunnel_c",
+    "length": 200,
+    "turn": 34.3
+   },
+   {
+    "name": "sweeper_right",
+    "length": 300,
+    "turn": -83.3,
+    "climb": 10
+   },
+   {
+    "name": "straight_e",
+    "length": 220,
+    "climb": 6
+   },
+   {
+    "name": "pre_twist_1",
+    "length": 100
+   },
+   {
+    "name": "corkscrew",
+    "type": "twist",
+    "length": 320,
+    "roll": 360
+   },
+   {
+    "name": "post_twist_1",
+    "length": 100
+   },
+   {
+    "name": "fast_s_left",
+    "length": 260,
+    "turn": 72.2,
+    "climb": -8
+   },
+   {
+    "name": "fast_s_right",
+    "length": 260,
+    "turn": -73.5,
+    "climb": -8
+   },
+   {
+    "name": "chicane_f1",
+    "length": 110,
+    "turn": 43.1
+   },
+   {
+    "name": "chicane_f2",
+    "length": 110,
+    "turn": -48.7
+   },
+   {
+    "name": "straight_f",
+    "length": 160
+   },
+   {
+    "name": "kicker_2",
+    "type": "ramp",
+    "length": 60,
+    "climb": 4
+   },
+   {
+    "name": "jump_2",
+    "type": "gap",
+    "length": 110,
+    "climb": -14
+   },
+   {
+    "name": "landing_2",
+    "length": 300,
+    "climb": -10
+   },
+   {
+    "name": "banked_left",
+    "length": 300,
+    "turn": 116.6
+   },
+   {
+    "name": "link_g",
+    "length": 60
+   },
+   {
+    "name": "right_g",
+    "length": 240,
+    "turn": -93.0
+   },
+   {
+    "name": "straight_g",
+    "length": 120
+   },
+   {
+    "name": "left_g",
+    "length": 260,
+    "turn": 75.0,
+    "climb": -6
+   },
+   {
+    "name": "long_sweep_right",
+    "length": 500,
+    "turn": -85.5,
+    "climb": 18
+   },
+   {
+    "name": "vista",
+    "length": 120,
+    "climb": 6
+   },
+   {
+    "name": "long_sweep_left",
+    "length": 380,
+    "turn": 94.8,
+    "climb": -10
+   },
+   {
+    "name": "pre_loop_2",
+    "length": 170
+   },
+   {
+    "name": "loop_2",
+    "type": "loop",
+    "radius": 32,
+    "lateral": -26
+   },
+   {
+    "name": "post_loop_2",
+    "length": 150
+   },
+   {
+    "name": "hairpin_left",
+    "length": 300,
+    "turn": 116.5
+   },
+   {
+    "name": "straight_i",
+    "length": 70
+   },
+   {
+    "name": "chicane_i1",
+    "length": 110,
+    "turn": -41.3
+   },
+   {
+    "name": "chicane_i2",
+    "length": 110,
+    "turn": 41.3
+   },
+   {
+    "name": "right_i",
+    "length": 240,
+    "turn": -77.1,
+    "climb": 8
+   },
+   {
+    "name": "straight_i2",
+    "length": 120
+   },
+   {
+    "name": "kicker_3",
+    "type": "ramp",
+    "length": 50,
+    "climb": 2
+   },
+   {
+    "name": "jump_3",
+    "type": "gap",
+    "length": 80,
+    "climb": -5
+   },
+   {
+    "name": "landing_3",
+    "length": 220,
+    "climb": -6
+   },
+   {
+    "name": "tight_left",
+    "length": 220,
+    "turn": 92.3
+   },
+   {
+    "name": "link_j",
+    "length": 40
+   },
+   {
+    "name": "tight_right_2",
+    "length": 240,
+    "turn": -93.1
+   },
+   {
+    "name": "sweep_left_j",
+    "length": 240,
+    "turn": 72.4,
+    "climb": -6
+   },
+   {
+    "name": "pre_twist_2",
+    "length": 40
+   },
+   {
+    "name": "corkscrew_2",
+    "type": "twist",
+    "length": 260,
+    "roll": -360
+   },
+   {
+    "name": "post_twist_2",
+    "length": 100
+   },
+   {
+    "name": "motif_right",
+    "length": 200,
+    "turn": -60.2
+   },
+   {
+    "name": "motif_link",
+    "length": 70
+   },
+   {
+    "name": "motif_left",
+    "length": 170,
+    "turn": 77.3
+   },
+   {
+    "name": "motif_straight",
+    "length": 120
+   },
+   {
+    "name": "motif_chicane_r",
+    "length": 120,
+    "turn": -39.5
+   },
+   {
+    "name": "motif_chicane_l",
+    "length": 120,
+    "turn": 44.9
+   },
+   {
+    "name": "final_kink",
+    "length": 200,
+    "turn": 20
+   },
+   {
+    "name": "final_straight",
+    "length": 190
+   },
+   {
+    "name": "runout", "length": 1100,
+    "turn": -30,
+    "climb": -10,
+    "finish_line": true
+   },
+   {
+    "name": "beyond",
+    "length": 1600,
+    "turn": -20,
+    "climb": -10,
+    "_notes": "Past the run-out: the pods park at the end of the run-out as before, but the road keeps going so its end is never in sight."
+   }
+  ]
+ },
+ "sector": {
+  "name": "Main left",
+  "in": {
+   "segment": "approach",
+   "at": 0.0
+  },
+  "out": {
+   "segment": "exit_straight",
+   "at": 0.45
+  }
+ },
+ "distant_markers": {
+  "count": 8,
+  "first_s": 1300.0,
+  "spacing": 190.0,
+  "offset": 320.0
+ },
+ "handling": {
+  "top_speed": 92.0,
+  "accel_gain": 0.5,
+  "coast_drag": 2.5,
+  "overspeed_decay": 14.0,
+  "grip_accel": 80.0,
+  "max_yaw_rate": 1.6,
+  "steer_response": 0.05,
+  "lateral_grip": 7.0,
+  "drift_recovery": 0.85,
+  "half_width": 1.05,
+  "half_length": 2.8,
+  "hover": 1.0,
+  "hard_hit_speed": 12.0,
+  "hit_speed_trim": 0.12,
+  "hit_cooldown": 1.0,
+  "clean_speed": 70.0,
+  "clean_seconds": 4.0,
+  "max_charges": 2.0,
+      "start_charges": 2.0,
+  "boost_add": 12.0,
+  "boost_beats": 2.0,
+  "boost_kick": 6.0,
+  "draft_bonus": 3.0,
+  "draft_range": 60.0,
+  "draft_width": 2.5,
+  "gravity": 14.7,
+  "slope_gravity": 0.6,
+  "hover_spring": 70.0,
+  "hover_damping": 9.0,
+  "liftoff": 2.2,
+  "min_hover": 0.35,
+  "magnet_pull": 25.0,
+  "air_steer": 0.5,
+  "air_drag": 0.0015,
+  "land_hard": 16.0,
+  "wreck_speed": 48.0,
+  "restitution": 0.25,
+  "wall_friction": 0.35,
+  "steer_torque": 12.0,
+  "max_thrust": 34.0,
+  "hull_regen": 4.0,
+  "hull_regen_delay": 2.0,
+  "scrape_damage": 3.0,
+  "pad_add": 10.0,
+  "pad_time": 0.9,
+  "pad_kick": 6.0,
+  "max_reverse": 25.0,
+  "respawn_speed": 55.0,
+  "_notes": "Fast Fusion style: steer (A/D), accelerate (W, on by default), brake (S), boost (Space). Steering commands a yaw rate capped by grip_accel (m/s2) and max_yaw_rate (rad/s); lateral_grip sets how much the tail slides. Every corner on the racing line is meant to be flat out at top_speed without boost: corner radius on the line must stay above top_speed^2 / grip_accel (about 106 m). Braking adds brake_grip_bonus. Gravity is 1.5 g; slopes speed you up or slow you by slope_gravity. The hover spring is the 'buoyancy'.",
+  "brake_decel": 40.0,
+  "brake_grip_bonus": 20.0,
+  "edge_push": 3.0
+ },
+ "rival": {
+  "start_gap": 40.0,
+  "cruise_speed": 89.5,
+  "grip": 110.0,
+  "accel": 5.0,
+  "decel": 14.0,
+  "lateral_speed": 6.0,
+  "draft_bonus": 3.0,
+  "_notes": "Drives the computed racing line at a fixed grip, braking ahead of corners. Overrides shape the duel: it defends the inside of the main left.",
+  "line_overrides": [
+   {
+    "from": {
+     "segment": "approach",
+     "at": 0.0
+    },
+    "to": {
+     "segment": "exit_straight",
+     "at": 0.05
+    },
+    "x": -5.0
+   }
+  ],
+  "speed_caps": [
+   {
+    "from": {
+     "segment": "main_left",
+     "at": 0.05
+    },
+    "to": {
+     "segment": "main_left",
+     "at": 0.95
+    },
+    "v": 76.0
+   }
+  ]
+ },
+ "opponents": {
+  "_notes": "Three opponents of different skill, all starting ahead of you. Each entry overrides the shared 'rival' settings. collide=false makes them ghosts: they pass through you and each other and are drawn see-through. grip sets cornering speed (m/s2), cruise_speed top speed, accel/decel how hard they speed up and brake, line_error how far they wander off the ideal line (m), lane where they sit on straights.",
+  "collide": false,
+  "list": [
+   {
+    "name": "Rookie",
+    "color": [
+     0.3,
+     1.0,
+     0.55
+    ],
+    "body": [
+     0.03,
+     0.2,
+     0.1
+    ],
+    "start_gap": 20.0,
+    "cruise_speed": 85.5,
+    "grip": 88.0,
+    "accel": 3.8,
+    "decel": 11.0,
+    "line_error": 1.4,
+    "lane": -2.5,
+    "wobble_phase": 0.0,
+    "line_overrides": [],
+    "speed_caps": [
+     {
+      "from": {
+       "segment": "main_left",
+       "at": 0.05
+      },
+      "to": {
+       "segment": "main_left",
+       "at": 0.95
+      },
+      "v": 71.0
+     }
+    ]
+   },
+   {
+    "name": "Pro",
+    "color": [
+     0.35,
+     0.6,
+     1.0
+    ],
+    "body": [
+     0.05,
+     0.12,
+     0.45
+    ],
+    "start_gap": 40.0,
+    "duel": true,
+    "line_error": 0.5,
+    "lane": 2.5,
+    "wobble_phase": 2.0
+   },
+   {
+    "name": "Ace",
+    "color": [
+     1.0,
+     0.3,
+     0.45
+    ],
+    "body": [
+     0.35,
+     0.04,
+     0.1
+    ],
+    "start_gap": 60.0,
+    "cruise_speed": 94.0,
+    "grip": 125.0,
+    "accel": 6.0,
+    "decel": 17.0,
+    "line_error": 0.15,
+    "lane": 0.0,
+    "wobble_phase": 4.0,
+    "line_overrides": [],
+    "speed_caps": [
+     {
+      "from": {
+       "segment": "main_left",
+       "at": 0.05
+      },
+      "to": {
+       "segment": "main_left",
+       "at": 0.95
+      },
+      "v": 80.0
+     }
+    ]
+   }
+  ]
+ },
+ "checkpoints": [
+  {
+   "segment": "climb_left",
+   "at": 0.0
+  },
+  {
+   "segment": "straight_d",
+   "at": 0.0
+  },
+  {
+   "segment": "tight_right",
+   "at": 0.0
+  },
+  {
+   "segment": "tunnel_a",
+   "at": 0.0
+  },
+  {
+   "segment": "pre_twist_1",
+   "at": 0.0
+  },
+  {
+   "segment": "kicker_2",
+   "at": 0.0
+  },
+  {
+   "segment": "long_sweep_right",
+   "at": 0.0
+  },
+  {
+   "segment": "pre_loop_2",
+   "at": 0.0
+  },
+  {
+   "segment": "kicker_3",
+   "at": 0.0
+  },
+  {
+   "segment": "motif_right",
+   "at": 0.0
+  }
+ ],
+ "boost_pads": [
+  {
+   "s": {
+    "segment": "exit_straight",
+    "at": 0.4
+   },
+   "x": 0.0
+  },
+  {
+   "s": {
+    "segment": "open_a",
+    "at": 0.5
+   },
+   "x": -4.0
+  },
+  {
+   "s": {
+    "segment": "open_b",
+    "at": 0.5
+   },
+   "x": 4.0
+  },
+  {
+   "s": {
+    "segment": "post_twist_1",
+    "at": 0.5
+   },
+   "x": 0.0
+  },
+  {
+   "s": {
+    "segment": "landing_2",
+    "at": 0.75
+   },
+   "x": 0.0
+  },
+  {
+   "s": {
+    "segment": "straight_g",
+    "at": 0.5
+   },
+   "x": -5.0
+  },
+  {
+   "s": {
+    "segment": "straight_g",
+    "at": 0.5
+   },
+   "x": 5.0
+  },
+  {
+   "s": {
+    "segment": "vista",
+    "at": 0.5
+   },
+   "x": 0.0
+  },
+  {
+   "s": {
+    "segment": "post_loop_2",
+    "at": 0.6
+   },
+   "x": 0.0
+  },
+  {
+   "s": {
+    "segment": "straight_i2",
+    "at": 0.35
+   },
+   "x": 0.0
+  },
+  {
+   "s": {
+    "segment": "link_j",
+    "at": 0.5
+   },
+   "x": 0.0
+  },
+  {
+   "s": {
+    "segment": "motif_straight",
+    "at": 0.5
+   },
+   "x": -4.0
+  },
+  {
+   "s": {
+    "segment": "final_straight",
+    "at": 0.25
+   },
+   "x": -6.0
+  },
+  {
+   "s": {
+    "segment": "final_straight",
+    "at": 0.25
+   },
+   "x": 6.0
+  }
+ ],
+ "environment_test": {
+  "_notes": "Placeholder primitives for the first environment test (design doc section 5). Towers stand in for P03, fins for P02; nothing here is an approved asset. Positions are track distance.",
+  "seed": 17,
+  "framed_jump": "jump_2",
+  "zones": [
+   {
+    "kind": "towers",
+    "from": -300.0,
+    "to": 5850.0,
+    "every": 70.0,
+    "density": 0.75,
+    "min_off": 60.0,
+    "max_off": 900.0
+   },
+   {
+    "kind": "fins",
+    "from": 6000.0,
+    "to": 13700.0,
+    "every": 85.0,
+    "density": 0.6,
+    "min_off": 70.0,
+    "max_off": 1100.0
+   },
+   {
+    "kind": "towers",
+    "from": 13750.0,
+    "to": 15500.0,
+    "every": 70.0,
+    "density": 0.75,
+    "min_off": 60.0,
+    "max_off": 900.0
+   }
+  ]
+ },
+ "benchmark_trial": {
+  "_notes": "Design doc trial section: last chicane before jump 2, the 110 m gap, its landing and the banked left that follows.",
+  "from": {
+   "segment": "chicane_f1",
+   "at": 0.0
+  },
+  "to": {
+   "segment": "link_g",
+   "at": 1.0
+  }
+ }
+}

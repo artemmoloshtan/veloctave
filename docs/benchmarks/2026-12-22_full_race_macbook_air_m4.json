@@ -1,0 +1,1055 @@
+{
+ "cpu_game_ms": {
+  "max": 3.68,
+  "mean": 0.75,
+  "median": 0.72,
+  "p95": 1.76,
+  "p99": 2.41
+ },
+ "cpu_render_ms": {
+  "max": 7.34,
+  "mean": 0.62,
+  "median": 0.6,
+  "p95": 0.81,
+  "p99": 1.02
+ },
+ "draw_calls": {
+  "max": 862,
+  "median": 367,
+  "p95": 531
+ },
+ "frame_ms": {
+  "max": 60.85,
+  "mean": 6.4,
+  "median": 5.96,
+  "p95": 9.22,
+  "p99": 16.71
+ },
+ "frames": 25243,
+ "frames_over_16_7ms_pct": 1.04,
+ "frames_over_33_4ms_pct": 0.03,
+ "gpu_ms": {
+  "max": 16.12,
+  "mean": 5.88,
+  "median": 5.71,
+  "p95": 7.46,
+  "p99": 8.76
+ },
+ "gpu_over_14ms_pct": 0.03,
+ "gpu_over_16_7ms_pct": 0.0,
+ "hardware": {
+  "cpu": "Apple M4",
+  "cpu_threads": 10,
+  "debug_build": false,
+  "godot": "4.8-stable (official)",
+  "gpu": "Apple M4 (Apple9)",
+  "gpu_vendor": "Apple",
+  "graphics_api": "4.0",
+  "model": "Mac16,12",
+  "msaa_3d": 2,
+  "os": "macOS 27.2.1",
+  "render_3d_px": [
+   1920,
+   1080
+  ],
+  "renderer": "mobile",
+  "scale_3d": 1.0,
+  "screen_scale": 2.0,
+  "viewport_px": [
+   1920,
+   1080
+  ],
+  "vsync": 0,
+  "window_px": [
+   1920,
+   1080
+  ]
+ },
+ "hitches": [
+  {
+   "ms": 37.5,
+   "s": 1788,
+   "section": "crest",
+   "t": 21.4
+  },
+  {
+   "ms": 33.8,
+   "s": 2182,
+   "section": "landing_1",
+   "t": 25.9
+  },
+  {
+   "ms": 33.7,
+   "s": 2814,
+   "section": "sweeper_left",
+   "t": 32.73
+  },
+  {
+   "ms": 33.7,
+   "s": 3745,
+   "section": "main_left",
+   "t": 42.8
+  },
+  {
+   "ms": 34.0,
+   "s": 5855,
+   "section": "open_a",
+   "t": 65.2
+  },
+  {
+   "ms": 33.5,
+   "s": 14168,
+   "section": "motif_left",
+   "t": 155.57
+  },
+  {
+   "ms": 60.8,
+   "s": 14207,
+   "section": "motif_straight",
+   "t": 156.0
+  }
+ ],
+ "label": "full_release",
+ "meta": {
+  "benchmark": "full",
+  "layers": "",
+  "target": [
+   1920,
+   1080
+  ]
+ },
+ "missed_frames_pct": 0.09,
+ "primitives": {
+  "max": 1332996,
+  "median": 605135,
+  "p95": 973273
+ },
+ "refresh_hz": 60.0,
+ "seconds": 163.58,
+ "sections": [
+  {
+   "frames": 134,
+   "game_p95_ms": 1.47,
+   "gpu_median_ms": 7.68,
+   "gpu_p95_ms": 13.91,
+   "max_draws": 747,
+   "max_primitives": 1027324,
+   "median_ms": 7.9,
+   "p95_ms": 16.71,
+   "section": "motif_chicane_r"
+  },
+  {
+   "frames": 76,
+   "game_p95_ms": 2.66,
+   "gpu_median_ms": 8.79,
+   "gpu_p95_ms": 13.1,
+   "max_draws": 527,
+   "max_primitives": 760062,
+   "median_ms": 16.64,
+   "p95_ms": 17.2,
+   "section": "motif_straight"
+  },
+  {
+   "frames": 278,
+   "game_p95_ms": 1.35,
+   "gpu_median_ms": 7.56,
+   "gpu_p95_ms": 10.11,
+   "max_draws": 528,
+   "max_primitives": 784071,
+   "median_ms": 7.71,
+   "p95_ms": 10.26,
+   "section": "final_kink"
+  },
+  {
+   "frames": 154,
+   "game_p95_ms": 1.67,
+   "gpu_median_ms": 8.32,
+   "gpu_p95_ms": 9.67,
+   "max_draws": 524,
+   "max_primitives": 771461,
+   "median_ms": 8.66,
+   "p95_ms": 11.37,
+   "section": "motif_chicane_l"
+  },
+  {
+   "frames": 112,
+   "game_p95_ms": 1.99,
+   "gpu_median_ms": 6.88,
+   "gpu_p95_ms": 9.2,
+   "max_draws": 779,
+   "max_primitives": 832839,
+   "median_ms": 7.42,
+   "p95_ms": 21.62,
+   "section": "crest"
+  },
+  {
+   "frames": 297,
+   "game_p95_ms": 1.87,
+   "gpu_median_ms": 7.89,
+   "gpu_p95_ms": 8.85,
+   "max_draws": 601,
+   "max_primitives": 1018593,
+   "median_ms": 8.1,
+   "p95_ms": 16.79,
+   "section": "start_straight"
+  },
+  {
+   "frames": 243,
+   "game_p95_ms": 2.05,
+   "gpu_median_ms": 6.61,
+   "gpu_p95_ms": 8.72,
+   "max_draws": 552,
+   "max_primitives": 815759,
+   "median_ms": 6.77,
+   "p95_ms": 16.77,
+   "section": "right_a"
+  },
+  {
+   "frames": 371,
+   "game_p95_ms": 2.17,
+   "gpu_median_ms": 7.5,
+   "gpu_p95_ms": 8.54,
+   "max_draws": 695,
+   "max_primitives": 661322,
+   "median_ms": 7.65,
+   "p95_ms": 8.77,
+   "section": "exit_straight"
+  },
+  {
+   "frames": 217,
+   "game_p95_ms": 1.23,
+   "gpu_median_ms": 7.36,
+   "gpu_p95_ms": 8.29,
+   "max_draws": 518,
+   "max_primitives": 798468,
+   "median_ms": 7.49,
+   "p95_ms": 8.44,
+   "section": "final_straight"
+  },
+  {
+   "frames": 361,
+   "game_p95_ms": 2.04,
+   "gpu_median_ms": 6.86,
+   "gpu_p95_ms": 7.72,
+   "max_draws": 339,
+   "max_primitives": 430523,
+   "median_ms": 7.0,
+   "p95_ms": 7.89,
+   "section": "descent"
+  },
+  {
+   "frames": 337,
+   "game_p95_ms": 1.78,
+   "gpu_median_ms": 6.72,
+   "gpu_p95_ms": 7.7,
+   "max_draws": 440,
+   "max_primitives": 612167,
+   "median_ms": 6.86,
+   "p95_ms": 7.84,
+   "section": "tight_right"
+  },
+  {
+   "frames": 170,
+   "game_p95_ms": 1.75,
+   "gpu_median_ms": 6.7,
+   "gpu_p95_ms": 7.64,
+   "max_draws": 529,
+   "max_primitives": 633540,
+   "median_ms": 6.86,
+   "p95_ms": 16.66,
+   "section": "chicane_r"
+  },
+  {
+   "frames": 123,
+   "game_p95_ms": 1.72,
+   "gpu_median_ms": 7.19,
+   "gpu_p95_ms": 7.61,
+   "max_draws": 512,
+   "max_primitives": 637839,
+   "median_ms": 7.36,
+   "p95_ms": 7.77,
+   "section": "jump_1"
+  },
+  {
+   "frames": 620,
+   "game_p95_ms": 1.78,
+   "gpu_median_ms": 6.71,
+   "gpu_p95_ms": 7.6,
+   "max_draws": 488,
+   "max_primitives": 638064,
+   "median_ms": 6.85,
+   "p95_ms": 7.79,
+   "section": "main_left"
+  },
+  {
+   "frames": 272,
+   "game_p95_ms": 1.48,
+   "gpu_median_ms": 6.3,
+   "gpu_p95_ms": 7.5,
+   "max_draws": 524,
+   "max_primitives": 750267,
+   "median_ms": 6.43,
+   "p95_ms": 7.87,
+   "section": "motif_left"
+  },
+  {
+   "frames": 196,
+   "game_p95_ms": 1.81,
+   "gpu_median_ms": 7.04,
+   "gpu_p95_ms": 7.49,
+   "max_draws": 862,
+   "max_primitives": 733617,
+   "median_ms": 7.19,
+   "p95_ms": 12.03,
+   "section": "straight_b"
+  },
+  {
+   "frames": 179,
+   "game_p95_ms": 1.95,
+   "gpu_median_ms": 7.07,
+   "gpu_p95_ms": 7.45,
+   "max_draws": 496,
+   "max_primitives": 567750,
+   "median_ms": 7.2,
+   "p95_ms": 7.6,
+   "section": "straight_d"
+  },
+  {
+   "frames": 399,
+   "game_p95_ms": 1.82,
+   "gpu_median_ms": 6.47,
+   "gpu_p95_ms": 7.31,
+   "max_draws": 498,
+   "max_primitives": 568120,
+   "median_ms": 6.65,
+   "p95_ms": 7.47,
+   "section": "sweeper_left"
+  },
+  {
+   "frames": 298,
+   "game_p95_ms": 1.66,
+   "gpu_median_ms": 6.82,
+   "gpu_p95_ms": 7.31,
+   "max_draws": 743,
+   "max_primitives": 890026,
+   "median_ms": 6.96,
+   "p95_ms": 7.52,
+   "section": "motif_right"
+  },
+  {
+   "frames": 348,
+   "game_p95_ms": 1.98,
+   "gpu_median_ms": 6.86,
+   "gpu_p95_ms": 7.3,
+   "max_draws": 497,
+   "max_primitives": 666357,
+   "median_ms": 7.0,
+   "p95_ms": 9.26,
+   "section": "landing_1"
+  },
+  {
+   "frames": 400,
+   "game_p95_ms": 1.87,
+   "gpu_median_ms": 6.38,
+   "gpu_p95_ms": 7.18,
+   "max_draws": 504,
+   "max_primitives": 634201,
+   "median_ms": 6.51,
+   "p95_ms": 7.36,
+   "section": "climb_right"
+  },
+  {
+   "frames": 62,
+   "game_p95_ms": 1.36,
+   "gpu_median_ms": 6.99,
+   "gpu_p95_ms": 7.17,
+   "max_draws": 429,
+   "max_primitives": 610552,
+   "median_ms": 7.11,
+   "p95_ms": 7.34,
+   "section": "link_b"
+  },
+  {
+   "frames": 188,
+   "game_p95_ms": 1.53,
+   "gpu_median_ms": 6.82,
+   "gpu_p95_ms": 7.05,
+   "max_draws": 528,
+   "max_primitives": 593478,
+   "median_ms": 6.94,
+   "p95_ms": 7.58,
+   "section": "chicane_l"
+  },
+  {
+   "frames": 333,
+   "game_p95_ms": 1.7,
+   "gpu_median_ms": 6.66,
+   "gpu_p95_ms": 7.01,
+   "max_draws": 828,
+   "max_primitives": 763079,
+   "median_ms": 6.8,
+   "p95_ms": 7.21,
+   "section": "dip_right"
+  },
+  {
+   "frames": 106,
+   "game_p95_ms": 1.77,
+   "gpu_median_ms": 6.74,
+   "gpu_p95_ms": 6.99,
+   "max_draws": 477,
+   "max_primitives": 608720,
+   "median_ms": 6.89,
+   "p95_ms": 7.18,
+   "section": "link_a"
+  },
+  {
+   "frames": 468,
+   "game_p95_ms": 1.81,
+   "gpu_median_ms": 6.31,
+   "gpu_p95_ms": 6.99,
+   "max_draws": 457,
+   "max_primitives": 514115,
+   "median_ms": 6.48,
+   "p95_ms": 8.16,
+   "section": "climb_left"
+  },
+  {
+   "frames": 331,
+   "game_p95_ms": 1.92,
+   "gpu_median_ms": 6.73,
+   "gpu_p95_ms": 6.97,
+   "max_draws": 696,
+   "max_primitives": 788556,
+   "median_ms": 6.86,
+   "p95_ms": 7.26,
+   "section": "s_left"
+  },
+  {
+   "frames": 452,
+   "game_p95_ms": 1.76,
+   "gpu_median_ms": 5.84,
+   "gpu_p95_ms": 6.96,
+   "max_draws": 510,
+   "max_primitives": 751512,
+   "median_ms": 6.06,
+   "p95_ms": 7.43,
+   "section": "corkscrew_2"
+  },
+  {
+   "frames": 189,
+   "game_p95_ms": 1.82,
+   "gpu_median_ms": 6.6,
+   "gpu_p95_ms": 6.93,
+   "max_draws": 343,
+   "max_primitives": 453673,
+   "median_ms": 6.75,
+   "p95_ms": 7.07,
+   "section": "kink_left"
+  },
+  {
+   "frames": 242,
+   "game_p95_ms": 1.47,
+   "gpu_median_ms": 6.65,
+   "gpu_p95_ms": 6.9,
+   "max_draws": 770,
+   "max_primitives": 918616,
+   "median_ms": 6.96,
+   "p95_ms": 9.72,
+   "section": "left_a"
+  },
+  {
+   "frames": 317,
+   "game_p95_ms": 1.58,
+   "gpu_median_ms": 6.38,
+   "gpu_p95_ms": 6.84,
+   "max_draws": 432,
+   "max_primitives": 993935,
+   "median_ms": 6.51,
+   "p95_ms": 6.97,
+   "section": "tunnel_c"
+  },
+  {
+   "frames": 588,
+   "game_p95_ms": 1.87,
+   "gpu_median_ms": 5.07,
+   "gpu_p95_ms": 6.84,
+   "max_draws": 609,
+   "max_primitives": 1006422,
+   "median_ms": 5.41,
+   "p95_ms": 7.68,
+   "section": "corkscrew"
+  },
+  {
+   "frames": 192,
+   "game_p95_ms": 1.56,
+   "gpu_median_ms": 6.41,
+   "gpu_p95_ms": 6.78,
+   "max_draws": 565,
+   "max_primitives": 1009331,
+   "median_ms": 6.53,
+   "p95_ms": 6.92,
+   "section": "chicane_i2"
+  },
+  {
+   "frames": 326,
+   "game_p95_ms": 1.44,
+   "gpu_median_ms": 6.37,
+   "gpu_p95_ms": 6.76,
+   "max_draws": 423,
+   "max_primitives": 593149,
+   "median_ms": 6.51,
+   "p95_ms": 6.91,
+   "section": "s_right"
+  },
+  {
+   "frames": 76,
+   "game_p95_ms": 1.54,
+   "gpu_median_ms": 6.59,
+   "gpu_p95_ms": 6.76,
+   "max_draws": 509,
+   "max_primitives": 635052,
+   "median_ms": 6.73,
+   "p95_ms": 7.07,
+   "section": "kicker_1"
+  },
+  {
+   "frames": 462,
+   "game_p95_ms": 1.77,
+   "gpu_median_ms": 6.35,
+   "gpu_p95_ms": 6.74,
+   "max_draws": 829,
+   "max_primitives": 782634,
+   "median_ms": 6.47,
+   "p95_ms": 6.9,
+   "section": "hairpin_right"
+  },
+  {
+   "frames": 183,
+   "game_p95_ms": 1.9,
+   "gpu_median_ms": 6.55,
+   "gpu_p95_ms": 6.72,
+   "max_draws": 525,
+   "max_primitives": 635101,
+   "median_ms": 6.78,
+   "p95_ms": 9.78,
+   "section": "straight_a"
+  },
+  {
+   "frames": 148,
+   "game_p95_ms": 1.95,
+   "gpu_median_ms": 6.49,
+   "gpu_p95_ms": 6.72,
+   "max_draws": 393,
+   "max_primitives": 448153,
+   "median_ms": 6.61,
+   "p95_ms": 6.87,
+   "section": "straight_c"
+  },
+  {
+   "frames": 120,
+   "game_p95_ms": 1.98,
+   "gpu_median_ms": 5.93,
+   "gpu_p95_ms": 6.69,
+   "max_draws": 327,
+   "max_primitives": 495236,
+   "median_ms": 6.1,
+   "p95_ms": 6.91,
+   "section": "motif_link"
+  },
+  {
+   "frames": 160,
+   "game_p95_ms": 1.65,
+   "gpu_median_ms": 6.33,
+   "gpu_p95_ms": 6.58,
+   "max_draws": 629,
+   "max_primitives": 615985,
+   "median_ms": 6.46,
+   "p95_ms": 7.03,
+   "section": "approach"
+  },
+  {
+   "frames": 129,
+   "game_p95_ms": 1.56,
+   "gpu_median_ms": 6.36,
+   "gpu_p95_ms": 6.54,
+   "max_draws": 454,
+   "max_primitives": 843579,
+   "median_ms": 6.48,
+   "p95_ms": 6.73,
+   "section": "open_b"
+  },
+  {
+   "frames": 275,
+   "game_p95_ms": 1.47,
+   "gpu_median_ms": 5.43,
+   "gpu_p95_ms": 6.41,
+   "max_draws": 759,
+   "max_primitives": 1290042,
+   "median_ms": 5.55,
+   "p95_ms": 6.66,
+   "section": "tunnel_b"
+  },
+  {
+   "frames": 509,
+   "game_p95_ms": 1.83,
+   "gpu_median_ms": 5.93,
+   "gpu_p95_ms": 6.41,
+   "max_draws": 586,
+   "max_primitives": 1317706,
+   "median_ms": 6.14,
+   "p95_ms": 8.73,
+   "section": "hairpin_left"
+  },
+  {
+   "frames": 424,
+   "game_p95_ms": 1.77,
+   "gpu_median_ms": 5.87,
+   "gpu_p95_ms": 6.37,
+   "max_draws": 742,
+   "max_primitives": 1332996,
+   "median_ms": 6.07,
+   "p95_ms": 8.1,
+   "section": "right_i"
+  },
+  {
+   "frames": 293,
+   "game_p95_ms": 1.68,
+   "gpu_median_ms": 5.91,
+   "gpu_p95_ms": 6.15,
+   "max_draws": 631,
+   "max_primitives": 1272243,
+   "median_ms": 6.05,
+   "p95_ms": 7.41,
+   "section": "pre_loop_2"
+  },
+  {
+   "frames": 125,
+   "game_p95_ms": 1.17,
+   "gpu_median_ms": 6.01,
+   "gpu_p95_ms": 6.14,
+   "max_draws": 581,
+   "max_primitives": 1302123,
+   "median_ms": 6.15,
+   "p95_ms": 6.31,
+   "section": "straight_i"
+  },
+  {
+   "frames": 208,
+   "game_p95_ms": 1.84,
+   "gpu_median_ms": 5.64,
+   "gpu_p95_ms": 6.13,
+   "max_draws": 640,
+   "max_primitives": 1246484,
+   "median_ms": 5.8,
+   "p95_ms": 9.47,
+   "section": "jump_2"
+  },
+  {
+   "frames": 538,
+   "game_p95_ms": 1.63,
+   "gpu_median_ms": 5.75,
+   "gpu_p95_ms": 6.11,
+   "max_draws": 600,
+   "max_primitives": 1302737,
+   "median_ms": 5.93,
+   "p95_ms": 6.41,
+   "section": "sweeper_right"
+  },
+  {
+   "frames": 410,
+   "game_p95_ms": 1.7,
+   "gpu_median_ms": 5.71,
+   "gpu_p95_ms": 6.07,
+   "max_draws": 532,
+   "max_primitives": 1106018,
+   "median_ms": 5.82,
+   "p95_ms": 6.37,
+   "section": "tight_left"
+  },
+  {
+   "frames": 499,
+   "game_p95_ms": 1.96,
+   "gpu_median_ms": 5.05,
+   "gpu_p95_ms": 6.02,
+   "max_draws": 857,
+   "max_primitives": 813877,
+   "median_ms": 5.3,
+   "p95_ms": 9.0,
+   "section": "loop_1"
+  },
+  {
+   "frames": 194,
+   "game_p95_ms": 1.47,
+   "gpu_median_ms": 5.66,
+   "gpu_p95_ms": 5.98,
+   "max_draws": 578,
+   "max_primitives": 1260843,
+   "median_ms": 5.92,
+   "p95_ms": 6.32,
+   "section": "chicane_i1"
+  },
+  {
+   "frames": 438,
+   "game_p95_ms": 1.66,
+   "gpu_median_ms": 5.49,
+   "gpu_p95_ms": 5.94,
+   "max_draws": 525,
+   "max_primitives": 1103677,
+   "median_ms": 5.71,
+   "p95_ms": 8.45,
+   "section": "tight_right_2"
+  },
+  {
+   "frames": 181,
+   "game_p95_ms": 2.04,
+   "gpu_median_ms": 5.83,
+   "gpu_p95_ms": 5.9,
+   "max_draws": 500,
+   "max_primitives": 637124,
+   "median_ms": 5.95,
+   "p95_ms": 6.12,
+   "section": "post_twist_2"
+  },
+  {
+   "frames": 324,
+   "game_p95_ms": 1.55,
+   "gpu_median_ms": 5.6,
+   "gpu_p95_ms": 5.89,
+   "max_draws": 405,
+   "max_primitives": 510595,
+   "median_ms": 5.8,
+   "p95_ms": 8.21,
+   "section": "pre_loop_1"
+  },
+  {
+   "frames": 552,
+   "game_p95_ms": 1.59,
+   "gpu_median_ms": 5.06,
+   "gpu_p95_ms": 5.88,
+   "max_draws": 501,
+   "max_primitives": 961512,
+   "median_ms": 5.23,
+   "p95_ms": 6.28,
+   "section": "loop_2"
+  },
+  {
+   "frames": 226,
+   "game_p95_ms": 1.65,
+   "gpu_median_ms": 5.05,
+   "gpu_p95_ms": 5.86,
+   "max_draws": 340,
+   "max_primitives": 684161,
+   "median_ms": 5.63,
+   "p95_ms": 9.49,
+   "section": "straight_i2"
+  },
+  {
+   "frames": 423,
+   "game_p95_ms": 1.67,
+   "gpu_median_ms": 5.37,
+   "gpu_p95_ms": 5.86,
+   "max_draws": 589,
+   "max_primitives": 954897,
+   "median_ms": 5.56,
+   "p95_ms": 9.99,
+   "section": "sweep_left_j"
+  },
+  {
+   "frames": 72,
+   "game_p95_ms": 1.67,
+   "gpu_median_ms": 5.75,
+   "gpu_p95_ms": 5.79,
+   "max_draws": 527,
+   "max_primitives": 1140454,
+   "median_ms": 5.91,
+   "p95_ms": 7.81,
+   "section": "link_j"
+  },
+  {
+   "frames": 736,
+   "game_p95_ms": 1.74,
+   "gpu_median_ms": 5.01,
+   "gpu_p95_ms": 5.78,
+   "max_draws": 317,
+   "max_primitives": 755522,
+   "median_ms": 5.22,
+   "p95_ms": 8.92,
+   "section": "long_sweep_left"
+  },
+  {
+   "frames": 456,
+   "game_p95_ms": 1.66,
+   "gpu_median_ms": 5.61,
+   "gpu_p95_ms": 5.78,
+   "max_draws": 368,
+   "max_primitives": 826143,
+   "median_ms": 5.76,
+   "p95_ms": 8.07,
+   "section": "fast_s_left"
+  },
+  {
+   "frames": 75,
+   "game_p95_ms": 1.25,
+   "gpu_median_ms": 5.72,
+   "gpu_p95_ms": 5.76,
+   "max_draws": 504,
+   "max_primitives": 787107,
+   "median_ms": 5.86,
+   "p95_ms": 5.97,
+   "section": "pre_twist_2"
+  },
+  {
+   "frames": 669,
+   "game_p95_ms": 1.67,
+   "gpu_median_ms": 5.35,
+   "gpu_p95_ms": 5.74,
+   "max_draws": 311,
+   "max_primitives": 818468,
+   "median_ms": 5.53,
+   "p95_ms": 5.93,
+   "section": "landing_2"
+  },
+  {
+   "frames": 480,
+   "game_p95_ms": 1.61,
+   "gpu_median_ms": 5.3,
+   "gpu_p95_ms": 5.68,
+   "max_draws": 656,
+   "max_primitives": 1065523,
+   "median_ms": 5.45,
+   "p95_ms": 8.35,
+   "section": "fast_s_right"
+  },
+  {
+   "frames": 548,
+   "game_p95_ms": 1.82,
+   "gpu_median_ms": 5.45,
+   "gpu_p95_ms": 5.66,
+   "max_draws": 633,
+   "max_primitives": 1324352,
+   "median_ms": 5.62,
+   "p95_ms": 8.41,
+   "section": "banked_left"
+  },
+  {
+   "frames": 162,
+   "game_p95_ms": 1.85,
+   "gpu_median_ms": 5.32,
+   "gpu_p95_ms": 5.58,
+   "max_draws": 320,
+   "max_primitives": 635093,
+   "median_ms": 5.49,
+   "p95_ms": 6.64,
+   "section": "jump_3"
+  },
+  {
+   "frames": 459,
+   "game_p95_ms": 1.6,
+   "gpu_median_ms": 5.32,
+   "gpu_p95_ms": 5.55,
+   "max_draws": 380,
+   "max_primitives": 795231,
+   "median_ms": 5.46,
+   "p95_ms": 6.22,
+   "section": "right_g"
+  },
+  {
+   "frames": 114,
+   "game_p95_ms": 1.82,
+   "gpu_median_ms": 5.44,
+   "gpu_p95_ms": 5.49,
+   "max_draws": 381,
+   "max_primitives": 827161,
+   "median_ms": 5.58,
+   "p95_ms": 5.78,
+   "section": "link_g"
+  },
+  {
+   "frames": 962,
+   "game_p95_ms": 1.73,
+   "gpu_median_ms": 5.04,
+   "gpu_p95_ms": 5.38,
+   "max_draws": 585,
+   "max_primitives": 1137780,
+   "median_ms": 5.22,
+   "p95_ms": 8.94,
+   "section": "long_sweep_right"
+  },
+  {
+   "frames": 468,
+   "game_p95_ms": 1.75,
+   "gpu_median_ms": 5.17,
+   "gpu_p95_ms": 5.35,
+   "max_draws": 620,
+   "max_primitives": 871957,
+   "median_ms": 5.33,
+   "p95_ms": 9.38,
+   "section": "left_g"
+  },
+  {
+   "frames": 293,
+   "game_p95_ms": 1.62,
+   "gpu_median_ms": 4.96,
+   "gpu_p95_ms": 5.32,
+   "max_draws": 391,
+   "max_primitives": 435955,
+   "median_ms": 5.16,
+   "p95_ms": 9.58,
+   "section": "post_loop_1"
+  },
+  {
+   "frames": 314,
+   "game_p95_ms": 1.86,
+   "gpu_median_ms": 4.96,
+   "gpu_p95_ms": 5.3,
+   "max_draws": 334,
+   "max_primitives": 695286,
+   "median_ms": 5.17,
+   "p95_ms": 9.44,
+   "section": "straight_f"
+  },
+  {
+   "frames": 421,
+   "game_p95_ms": 1.61,
+   "gpu_median_ms": 5.16,
+   "gpu_p95_ms": 5.24,
+   "max_draws": 360,
+   "max_primitives": 787848,
+   "median_ms": 5.32,
+   "p95_ms": 9.06,
+   "section": "straight_e"
+  },
+  {
+   "frames": 207,
+   "game_p95_ms": 1.97,
+   "gpu_median_ms": 5.05,
+   "gpu_p95_ms": 5.2,
+   "max_draws": 336,
+   "max_primitives": 794676,
+   "median_ms": 5.17,
+   "p95_ms": 5.42,
+   "section": "pre_twist_1"
+  },
+  {
+   "frames": 146,
+   "game_p95_ms": 1.91,
+   "gpu_median_ms": 5.12,
+   "gpu_p95_ms": 5.17,
+   "max_draws": 437,
+   "max_primitives": 547764,
+   "median_ms": 5.28,
+   "p95_ms": 9.14,
+   "section": "open_a"
+  },
+  {
+   "frames": 458,
+   "game_p95_ms": 1.55,
+   "gpu_median_ms": 5.03,
+   "gpu_p95_ms": 5.16,
+   "max_draws": 531,
+   "max_primitives": 1103004,
+   "median_ms": 5.2,
+   "p95_ms": 9.38,
+   "section": "landing_3"
+  },
+  {
+   "frames": 118,
+   "game_p95_ms": 1.3,
+   "gpu_median_ms": 4.9,
+   "gpu_p95_ms": 5.16,
+   "max_draws": 322,
+   "max_primitives": 594305,
+   "median_ms": 5.08,
+   "p95_ms": 9.06,
+   "section": "kicker_2"
+  },
+  {
+   "frames": 300,
+   "game_p95_ms": 1.63,
+   "gpu_median_ms": 4.95,
+   "gpu_p95_ms": 5.12,
+   "max_draws": 406,
+   "max_primitives": 500541,
+   "median_ms": 5.15,
+   "p95_ms": 9.66,
+   "section": "tunnel_a"
+  },
+  {
+   "frames": 212,
+   "game_p95_ms": 1.33,
+   "gpu_median_ms": 4.83,
+   "gpu_p95_ms": 5.03,
+   "max_draws": 346,
+   "max_primitives": 730278,
+   "median_ms": 5.01,
+   "p95_ms": 9.72,
+   "section": "chicane_f1"
+  },
+  {
+   "frames": 181,
+   "game_p95_ms": 1.84,
+   "gpu_median_ms": 4.92,
+   "gpu_p95_ms": 5.02,
+   "max_draws": 347,
+   "max_primitives": 574167,
+   "median_ms": 5.08,
+   "p95_ms": 9.89,
+   "section": "post_twist_1"
+  },
+  {
+   "frames": 240,
+   "game_p95_ms": 1.38,
+   "gpu_median_ms": 4.93,
+   "gpu_p95_ms": 5.02,
+   "max_draws": 324,
+   "max_primitives": 694969,
+   "median_ms": 5.08,
+   "p95_ms": 5.25,
+   "section": "straight_g"
+  },
+  {
+   "frames": 301,
+   "game_p95_ms": 1.5,
+   "gpu_median_ms": 4.82,
+   "gpu_p95_ms": 4.96,
+   "max_draws": 284,
+   "max_primitives": 632084,
+   "median_ms": 4.99,
+   "p95_ms": 9.8,
+   "section": "post_loop_2"
+  },
+  {
+   "frames": 102,
+   "game_p95_ms": 1.31,
+   "gpu_median_ms": 4.72,
+   "gpu_p95_ms": 4.94,
+   "max_draws": 318,
+   "max_primitives": 622285,
+   "median_ms": 4.89,
+   "p95_ms": 9.76,
+   "section": "kicker_3"
+  },
+  {
+   "frames": 222,
+   "game_p95_ms": 1.49,
+   "gpu_median_ms": 4.84,
+   "gpu_p95_ms": 4.9,
+   "max_draws": 320,
+   "max_primitives": 658168,
+   "median_ms": 4.99,
+   "p95_ms": 9.81,
+   "section": "chicane_f2"
+  },
+  {
+   "frames": 251,
+   "game_p95_ms": 1.8,
+   "gpu_median_ms": 4.6,
+   "gpu_p95_ms": 4.7,
+   "max_draws": 278,
+   "max_primitives": 729377,
+   "median_ms": 4.75,
+   "p95_ms": 10.07,
+   "section": "vista"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+# Kept out of the GitHub repository: large, generated or personal.
+# The builds are published as GitHub release downloads, not committed.
+.DS_Store
+/Builds/
+/Art/
+/Audio/
+/Experiments/
+/Media/
+/References/
+/Game/.godot/
