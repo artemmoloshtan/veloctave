@@ -3,12 +3,9 @@
 <p align="center"><b>Anti-gravity racing game with music focus. Currently with one track: Dimension by Creo.</b></p>
 
 <p align="center">
-  <a href="https://github.com/artemmoloshtan/veloctave/releases/latest"><img src="https://img.shields.io/badge/%E2%AC%87%20DOWNLOAD-latest%20release-f59e0b?style=for-the-badge" alt="Download the latest release" height="44"></a>
-</p>
-<p align="center">
-  <a href="https://github.com/artemmoloshtan/veloctave/releases/latest/download/veloctave-1.0-macos-apple-silicon.zip"><img src="https://img.shields.io/badge/macOS-Apple%20Silicon-ffffff?style=for-the-badge&logo=apple&logoColor=black" alt="macOS, Apple Silicon"></a>
-  <a href="https://github.com/artemmoloshtan/veloctave/releases/latest/download/veloctave-1.0-windows-x86_64.zip"><img src="https://img.shields.io/badge/Windows-x86__64%20%C2%B7%20untested-0b1020?style=for-the-badge" alt="Windows x86_64, untested"></a>
-  <a href="https://github.com/artemmoloshtan/veloctave/releases/latest/download/veloctave-1.0-linux-x86_64.zip"><img src="https://img.shields.io/badge/Linux-x86__64%20%C2%B7%20untested-0b1020?style=for-the-badge" alt="Linux x86_64, untested"></a>
+  <a href="https://github.com/artemmoloshtan/veloctave/releases/latest/download/veloctave-1.0-macos-apple-silicon.zip"><img src="https://img.shields.io/badge/%E2%AC%87%20macOS-Apple%20Silicon-ffffff?style=for-the-badge&logo=apple&logoColor=black" alt="macOS, Apple Silicon" height="40"></a>
+  <a href="https://github.com/artemmoloshtan/veloctave/releases/latest/download/veloctave-1.0-windows-x86_64.zip"><img src="https://img.shields.io/badge/%E2%AC%87%20Windows-x86__64%20%C2%B7%20untested-0b1020?style=for-the-badge" alt="Windows x86_64, untested" height="40"></a>
+  <a href="https://github.com/artemmoloshtan/veloctave/releases/latest/download/veloctave-1.0-linux-x86_64.zip"><img src="https://img.shields.io/badge/%E2%AC%87%20Linux-x86__64%20%C2%B7%20untested-0b1020?style=for-the-badge" alt="Linux x86_64, untested" height="40"></a>
 </p>
 
 ---
