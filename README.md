@@ -7,6 +7,7 @@
   <a href="https://github.com/artemmoloshtan/veloctave/releases/latest/download/veloctave-1.0-windows-x86_64.zip"><img src="https://img.shields.io/badge/%E2%AC%87%20Windows-x86__64%20%C2%B7%20untested-0b1020?style=for-the-badge" alt="Windows x86_64, untested" height="40"></a>
   <a href="https://github.com/artemmoloshtan/veloctave/releases/latest/download/veloctave-1.0-linux-x86_64.zip"><img src="https://img.shields.io/badge/%E2%AC%87%20Linux-x86__64%20%C2%B7%20untested-0b1020?style=for-the-badge" alt="Linux x86_64, untested" height="40"></a>
 </p>
+<p align="center"><sub>The macOS app is not notarised by Apple. The first time you open it, macOS may block it; you can allow it in System Settings &gt; Privacy &amp; Security &gt; Open Anyway.</sub></p>
 
 ---
 
