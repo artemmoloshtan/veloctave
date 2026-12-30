@@ -17,11 +17,23 @@ Measured on 22 December 2026 with the built-in benchmark: the release build, an 
 - 1.0 % of frames took longer than 16.7 ms (one frame at 60 Hz), 0.03 % longer than 33 ms. The worst single frame was 61 ms.
 - The heaviest parts are the City straights at the start and the final City section, at a median 7.5–8.8 ms of GPU time.
 - Up to 1.3 million triangles and 860 draw calls per frame.
-- Windows and Linux have not been measured. The game uses Godot's Mobile renderer (Vulkan); recent dedicated GPUs should be fine, older integrated graphics will probably need the clouds off and a lower render scale.
+- Linux has not been measured; for Windows see version 1.1 below. Version 1.1 has not been measured on a Mac yet. The game uses Godot's Mobile renderer (Vulkan); recent dedicated GPUs should be fine, older integrated graphics will probably need the clouds off and a lower render scale.
 - If it stutters (Settings > Graphics): turn off Volumetric clouds (the most expensive effect), Reflections or Shadows, or lower Render scale. P shows a performance overlay.
 - In the background the game draws 10 frames a second, and 30 on the pause screen.
 
 Full results: [benchmarks](benchmarks/).
+
+## Version 1.1 on Windows
+
+Measured on 30 December 2026 the same way (release build, full race, default settings, 1920×1080, 2× MSAA, vsync off, 163.6 s, 63,746 frames) on Windows 11 with a Ryzen 9 5900X and an RTX 3070.
+
+| RTX 3070 | Median | 95th percentile | 99th percentile |
+|---|---|---|---|
+| Frame time | 2.2 ms (about 455 fps) | 4.0 ms | 6.7 ms |
+| GPU time | 1.5 ms | 1.9 ms | 2.1 ms |
+| CPU (game logic) | 0.4 ms | 1.0 ms | 3.2 ms |
+
+0.01 % of frames took longer than 16.7 ms and none longer than 33 ms.
 
 ## Measuring it yourself
 
