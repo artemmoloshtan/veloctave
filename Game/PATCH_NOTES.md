@@ -3,6 +3,7 @@
 - **Bars that follow the beat, without flashing.** The bars work like a studio level meter: up with each hit, about 50 ms behind the sound, then a gentle fall. A hit moves them part of the way instead of all of it, small changes are ignored, and all bands share part of the movement. They travel less than half as far as before.
 - **Always-lit windows stay as they are.** The visualiser passes around rooms that are always lit, and around the light strips on the terraced blocks, so their look never changes with the music.
 - **Quiet garden glass.** The glass walls behind the trees in the glass tower's sky garden no longer take part in the visualiser.
+- **Version 1.1.** New builds for Windows, Linux and macOS.
 
 # veloctave • 29 December 2026
 

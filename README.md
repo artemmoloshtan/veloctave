@@ -15,9 +15,9 @@
 
 | Platform | Status | First start |
 |---|---|---|
-| [**macOS**, Apple Silicon](https://github.com/artemmoloshtan/veloctave/releases/latest/download/veloctave-1.0-macos-apple-silicon.zip) (macOS 11+) | Tested on a MacBook Air M4 | Unzip and open `veloctave.app`. It is not notarised by Apple, so the first time open **System Settings > Privacy & Security** and click **Open Anyway** (macOS 14 and older: right-click the app > Open). |
-| [**Windows**, x86_64](https://github.com/artemmoloshtan/veloctave/releases/latest/download/veloctave-1.0-windows-x86_64.zip) | Untested | Unzip and run `veloctave.exe`. It is unsigned: in the SmartScreen warning choose **More info** > **Run anyway**. Needs Vulkan or Direct3D 12. |
-| [**Linux**, x86_64](https://github.com/artemmoloshtan/veloctave/releases/latest/download/veloctave-1.0-linux-x86_64.zip) | Untested on real hardware (a headless run completed a full race) | Unzip, `chmod +x veloctave.x86_64` if needed, run it. Needs Vulkan drivers. |
+| [**macOS**, Apple Silicon](https://github.com/artemmoloshtan/veloctave/releases/latest/download/veloctave-1.1-macos-apple-silicon.zip) (macOS 11+) | Tested on a MacBook | Unzip and open `veloctave.app`. It is not signed with an Apple Developer ID or notarised, so macOS will probably block it the first time. Then open **System Settings > Privacy & Security** and click **Open Anyway** (macOS 14 and older: right-click the app > Open). |
+| [**Windows**, x86_64](https://github.com/artemmoloshtan/veloctave/releases/latest/download/veloctave-1.1-windows-x86_64.zip) | Tested on Windows 11 with an RTX 3070 (an automatic full race) | Unzip and run `veloctave.exe`. It is unsigned: in the SmartScreen warning choose **More info** > **Run anyway**. Needs Vulkan or Direct3D 12. |
+| [**Linux**, x86_64](https://github.com/artemmoloshtan/veloctave/releases/latest/download/veloctave-1.1-linux-x86_64.zip) | Untested on real hardware | Unzip, `chmod +x veloctave.x86_64` if needed, run it. Needs Vulkan drivers. |
 
 All versions are on the [releases page](https://github.com/artemmoloshtan/veloctave/releases/latest).
 
@@ -46,8 +46,9 @@ All keys and driving tips: [docs/controls.md](docs/controls.md).
 
 ## Performance
 
-- A MacBook Air M4 runs a full race at about 168 fps (median) at 1920×1080 with everything on.
-- Windows and Linux have not been measured. Older integrated graphics will probably need the clouds off and a lower render scale.
+- Version 1.0 ran a full race on a MacBook Air M4 at about 168 fps (median) at 1920×1080 with everything on.
+- A Windows 11 PC with an RTX 3070 runs version 1.1 at about 455 fps (median) at the same settings. Linux has not been measured.
+- Older integrated graphics will probably need the clouds off and a lower render scale.
 - If it stutters, open Settings > Graphics and turn off Volumetric clouds, Reflections or Shadows, or lower Render scale.
 
 All measurements: [docs/performance.md](docs/performance.md).
