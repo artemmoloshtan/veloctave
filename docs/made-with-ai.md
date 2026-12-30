@@ -10,7 +10,7 @@ The game was vibe coded between 17 and 22 December 2026: two AI models wrote the
 |---|---|
 | **Claude Opus 5.5** (Anthropic), high effort | Game code, shaders, physics, hologram rivals, menus, music-driven effects, sound effects and menu music, test and build tools, the three platform builds, documentation |
 | **ChatGPT, Astra 6.3** (OpenAI), High | Concept art, Blender models (pod, towers, rock fins, gates), game design document, interface and visual effects design, name and app icon, an alternative sound set |
-| **Human** | Idea, song choice, decisions, play-testing on a Mac, annotated screenshots and recordings |
+| **Me** | Idea, song choice, decisions, play-testing on a Mac, annotated screenshots and recordings |
 
 ## Resources
 
@@ -44,4 +44,4 @@ The Claude figures are an estimate. One stretch of the work was measured exactly
 - Assets that survive the trip into the engine: procedural Blender glass did not transfer, so four towers were rebuilt around texture masks.
 - Sound: technically clean effects did not always fit the game, and its sound set was not adopted.
 
-**Testing on real hardware:** Claude can open the game on the Mac through computer use: it clicked through the menus, took screenshots, dumped the reflection probe and ran the benchmark there. It cannot race in real time that way, because every action takes seconds, so the feel of the race was tested by a human. ChatGPT worked only from files and screenshots in this project. Performance was measured once early on and again only at release; a benchmark after every larger change would have caught costs sooner.
+**Testing on real hardware:** Claude can open the game on the Mac through computer use: it clicked through the menus, took screenshots, dumped the reflection probe and ran the benchmark there. It cannot race in real time that way, because every action takes seconds, so the feel of the race was tested by me. ChatGPT worked only from files and screenshots in this project. Performance was measured once early on and again only at release; a benchmark after every larger change would have caught costs sooner.
