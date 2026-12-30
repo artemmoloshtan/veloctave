@@ -1,0 +1,18 @@
+# Sound
+
+[Back to the front page](../README.md) · [Developer readme](../Game/README.md)
+
+Paths such as `scripts/` and `tools/` are inside the `Game` folder.
+
+All effects are synthesized for the game by `tools/make_sfx.py` (no samples; `python3 tools/make_sfx.py` rebuilds `audio/sfx/`, needs numpy, scipy and ffmpeg). `scripts/sfx.gd` mixes them. The approach follows WipEout Omega's engine design (loops rendered at fixed speeds and crossfaded, with EQ, distortion, tremolo and reverb driven by the game), F-Zero's turbine scream and Redout's layering. Tonal sounds are in B minor, the key of "Dimension".
+
+- **Engine.** Six loops rendered at 0, 25, 50, 75, 100 and 125 % of top speed (`engine_v0`…`engine_v5`, fundamentals in `engine_layers.json`). The two nearest the engine speed play together with an equal-power crossfade, bent to one pitch curve, so the sound changes character with speed instead of one loop being stretched. Each loop has two slightly detuned engines (left and right), an anti-grav hover hum that "wubs" when slow and settles at speed, a growl that opens up while you accelerate, a turbine whine and jet noise. Above about half of top speed the pitch climbs slowly, the whine fades out and the growl turns smooth and dark under a deep jet roar, so there is no high hum and no buzzing rumble at speed. Engine speed spools with inertia, faster up than down. On the Engine bus a low-pass closes when you lift off and opens fully on boost, a little overdrive adds grit while accelerating (none at cruising speed), and the low end thins in the air. `engine_strain` (the growl under load with a fast tremolo) fades in while you accelerate and bows out at high speed.
+- **Air.** Wind body grows with speed; a high air hiss joins near top speed. Afterburner roar with crackle on boost or a pad. Airbrakes: a soft pneumatic "pff" as they open, then a dark, steady air rush while you hold S at speed.
+- **Space.** One-shots, the engine and the opponents pass through the SfxSpace bus: a short bright reverb and slapback echo among the city towers, longer and darker between the Outlands fins, blended by the biome. UI sounds stay dry. The Sfx bus has a compressor and a limiter.
+- **Opponents.** Each hologram has its own engine as a 3D sound with Doppler, so they sweep past and fade ahead or behind. A close overtake still adds a whoosh on that side.
+- **Fly-bys.** Passing within 40 m of a tower, fin or landmark gives a short air whoosh on that side, deeper and longer for large structures (`WorldFx.flybys`, about 40 per lap).
+- **Edge field.** A hum on B with a glassy F♯/B shimmer fades in on the side you are nearing. Contact gives an electric crack, arcs and a springy bounce; sliding grinds with sparks and a metal squeal. All on the correct side.
+- **Start.** Countdown blips on F♯; no GO sound, the engines pulling away mark the start. Through the countdown the engines wind up by themselves (W revs them higher) while the song fades in behind a closing low-pass; on green the engines spool from hover to thrust with a kick and the song takes over at full volume.
+- **Race.** Boost (a deep thump as the burner lights, a short punch, then an afterburner blast through a sweeping jet flanger that settles into an airy tail; no pitched riser), speed pad zap with an F♯–B flick, hard hits, landings (light and hard), crash, and chimes in key for a charge, a timed boost and a checkpoint.
+- **Variation.** Hits, scrapes, landings, edge zaps and passes have two or three variants each, picked at random with a small pitch spread.
+- **Menus.** A soft low "tok" for moving, two soft notes for selecting and going back (B4 and F♯5).

@@ -1,3 +1,16 @@
+# veloctave • 30 December 2026
+
+- **Bars that follow the beat, without flashing.** The bars work like a studio level meter: up with each hit, about 50 ms behind the sound, then a gentle fall. A hit moves them part of the way instead of all of it, small changes are ignored, and all bands share part of the movement. They travel less than half as far as before.
+- **Always-lit windows stay as they are.** The visualiser passes around rooms that are always lit, and around the light strips on the terraced blocks, so their look never changes with the music.
+- **Quiet garden glass.** The glass walls behind the trees in the glass tower's sky garden no longer take part in the visualiser.
+
+# veloctave • 29 December 2026
+
+- **Every window is its own part of the visualiser.** Towers are drawn in groups, and the glass shader read the position, turn and size of the whole group instead of each tower's (`MODEL_MATRIX` in `fragment()` leaves out the MultiMesh instance). On 60 % of the facades that put every window in the same music band, so they rose and fell as one block. The tower's own values now come from the vertex stage.
+- **Finer equaliser.** Each column of windows has its own level, blended between the 16 bands, and the top window of a column brightens in proportion. Every lit window keeps its dark frame. Far away, cells of 2, 4 or 8 windows (at least three pixels) take over, never a whole block.
+- **Terraced blocks play too.** They hardly showed the visualiser before, and beyond 1 km they went dark. Both are fixed.
+- **Test tools:** `tools/window_check.gd` films each building type at four distances with the song playing; `tools/city_views.gd` takes street views and measures graphics time.
+
 # veloctave • 22 December 2026
 
 ## Late night update

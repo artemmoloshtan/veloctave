@@ -41,6 +41,11 @@ static func lods(asset: String, scenery := true, fade_h := 70.0) -> Array[Mesh]:
 			box = m.get_aabb()   # the visualiser spans LOD0's box on every level
 		for si in m.get_surface_count():
 			var src := m.surface_get_material(si) as BaseMaterial3D
+			# The far terraces are one plain block ("blue return"). They get the curtain wall's glass,
+			# so their windows keep playing the music past 1 km instead of going dark.
+			if scenery and i == 2 and asset == "P08_Terraces" and src:
+				src = src.duplicate()
+				src.resource_name = "City / Smoked curtain wall"
 			var mat: Material = _convert(src, scenery, fade_h, asset) if scenery else _fix(src)
 			if mat is ShaderMaterial:
 				(mat as ShaderMaterial).set_shader_parameter("viz_min", box.position)
@@ -48,6 +53,8 @@ static func lods(asset: String, scenery := true, fade_h := 70.0) -> Array[Mesh]:
 			m.surface_set_material(si, mat)
 		if i == 0 and asset == "P03_Tower" and m is ArrayMesh:
 			_close_garden(m as ArrayMesh)
+		if scenery and i == 0 and asset == "P08_Terraces" and m is ArrayMesh:
+			_mark_strips(m as ArrayMesh)
 		out.append(m)
 	root.free()
 	# Fewer than three LODs: repeat the coarsest.
@@ -69,6 +76,9 @@ static func _close_garden(m: ArrayMesh) -> void:
 			glass = mat
 	if glass == null:
 		return
+	# The garden's own glass, behind the trees, does not take part in the visualiser.
+	glass = glass.duplicate()
+	(glass as ShaderMaterial).set_shader_parameter("viz_size", Vector3.ZERO)
 	var y0 := 79.0
 	var y1 := 101.5
 	var st := SurfaceTool.new()
@@ -92,6 +102,73 @@ static func _close_garden(m: ArrayMesh) -> void:
 	st.set_material(glass)
 	st.commit(m)
 
+
+## The terraced block has tall light strips on its walls that are always lit (in one surface with
+## its small roof garden lamps). The glass is told where they are, so the visualiser leaves the
+## windows behind them alone.
+static func _mark_strips(m: ArrayMesh) -> void:
+	for si in m.get_surface_count():
+		var mat := m.surface_get_material(si) as ShaderMaterial
+		if mat == null or not String(mat.resource_name).to_lower().contains("lantern"):
+			continue
+		var arr := m.surface_get_arrays(si)
+		var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+		var idx: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
+		# Triangles that share corners form one piece: a strip is a tall thin box, a lamp a small one.
+		var n_tri := idx.size() / 3
+		var of := range(n_tri)
+		var first_at := {}
+		for t in n_tri:
+			for c in 3:
+				var key := v[idx[t * 3 + c]].snapped(Vector3.ONE * 0.01)
+				if not first_at.has(key):
+					first_at[key] = t
+					continue
+				var a: int = t
+				while of[a] != a: a = of[a]
+				var b: int = first_at[key]
+				while of[b] != b: b = of[b]
+				of[a] = b
+		var pieces := {}
+		for t in n_tri:
+			var r: int = t
+			while of[r] != r: r = of[r]
+			if not pieces.has(r):
+				pieces[r] = []
+			pieces[r].append(t * 3)
+		var groups: Array[AABB] = []
+		for piece: Array in pieces.values():
+			var box := AABB(v[idx[piece[0]]], Vector3.ZERO)
+			for t: int in piece:
+				for c in 3:
+					box = box.expand(v[idx[t + c]])
+			if box.size.y < 1.5:
+				continue
+			# Strips side by side on one window count as one.
+			var found := false
+			for g in groups.size():
+				if groups[g].grow(1.0).intersects(box):
+					groups[g] = groups[g].merge(box)
+					found = true
+					break
+			if not found:
+				groups.append(box)
+		var at: Array[Vector4] = []
+		var half_h := 0.0
+		for g in groups:
+			var c := g.get_center()
+			at.append(Vector4(c.x, c.y, c.z, maxf(g.size.x, g.size.z) * 0.5))
+			half_h = maxf(half_h, g.size.y * 0.5)
+		if at.size() > 48:
+			push_warning("P08: %d light strips, the glass shader takes 48" % at.size())
+		at.resize(48)
+		for gi in m.get_surface_count():
+			var glass := m.surface_get_material(gi) as ShaderMaterial
+			if glass and int(glass.get_shader_parameter("style")) == 1:
+				glass.set_shader_parameter("strips", at)
+				glass.set_shader_parameter("strip_count", mini(groups.size(), 48))
+				glass.set_shader_parameter("strip_half_h", half_h)
+		return
 
 ## Highest local point of a mesh.
 static func top_point(m: Mesh) -> Vector3:
