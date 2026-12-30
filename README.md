@@ -3,7 +3,7 @@
 <p align="center"><b>Anti-gravity racing game with music focus. Currently with one track: Dimension by Creo.</b></p>
 
 <p align="center">
-  <img src="docs/screenshots/race_02.jpg" width="99%" alt="veloctave: flying through the City">
+  <img src="docs/screenshots/race_08.jpg" width="99%" alt="veloctave: the City at night">
 </p>
 
 <!-- GAME DESCRIPTION GOES HERE
@@ -13,11 +13,11 @@
 
 ## Download
 
-| Platform | Status | First start |
-|---|---|---|
-| [**macOS**, Apple Silicon](https://github.com/artemmoloshtan/veloctave/releases/latest/download/veloctave-1.1-macos-apple-silicon.zip) (macOS 11+) | Tested on a MacBook | Unzip and open `veloctave.app`. It is not signed with an Apple Developer ID or notarised, so macOS will probably block it the first time. Then open **System Settings > Privacy & Security** and click **Open Anyway** (macOS 14 and older: right-click the app > Open). |
-| [**Windows**, x86_64](https://github.com/artemmoloshtan/veloctave/releases/latest/download/veloctave-1.1-windows-x86_64.zip) | Tested on Windows 11 with an RTX 3070 (an automatic full race) | Unzip and run `veloctave.exe`. It is unsigned: in the SmartScreen warning choose **More info** > **Run anyway**. Needs Vulkan or Direct3D 12. |
-| [**Linux**, x86_64](https://github.com/artemmoloshtan/veloctave/releases/latest/download/veloctave-1.1-linux-x86_64.zip) | Untested on real hardware | Unzip, `chmod +x veloctave.x86_64` if needed, run it. Needs Vulkan drivers. |
+| Platform | First start |
+|---|---|
+| [**macOS**, Apple Silicon](https://github.com/artemmoloshtan/veloctave/releases/latest/download/veloctave-1.1-macos-apple-silicon.zip) (macOS 11+) | Unzip and open `veloctave.app`. It is not signed with an Apple Developer ID or notarised, so macOS will probably block it the first time. Then open **System Settings > Privacy & Security** and click **Open Anyway** (macOS 14 and older: right-click the app > Open). |
+| [**Windows**, x86_64](https://github.com/artemmoloshtan/veloctave/releases/latest/download/veloctave-1.1-windows-x86_64.zip) | Unzip and run `veloctave.exe`. It is unsigned: in the SmartScreen warning choose **More info** > **Run anyway**. Needs Vulkan or Direct3D 12. |
+| [**Linux**, x86_64](https://github.com/artemmoloshtan/veloctave/releases/latest/download/veloctave-1.1-linux-x86_64.zip) | Unzip, `chmod +x veloctave.x86_64` if needed, run it. Needs Vulkan drivers. |
 
 All versions are on the [releases page](https://github.com/artemmoloshtan/veloctave/releases/latest).
 
@@ -41,7 +41,7 @@ All keys and driving tips: [docs/controls.md](docs/controls.md).
   <img src="docs/screenshots/race_01.jpg" width="49%" alt="veloctave: racing a hologram in the City">
   <img src="docs/screenshots/race_05.jpg" width="49%" alt="veloctave: boosting through the Outlands">
   <img src="docs/screenshots/race_06.jpg" width="49%" alt="veloctave: the Outlands at night">
-  <img src="docs/screenshots/race_08.jpg" width="49%" alt="veloctave: the City at night">
+  <img src="docs/screenshots/race_02.jpg" width="49%" alt="veloctave: flying through the City">
 </p>
 
 ## Performance
@@ -71,4 +71,4 @@ Made with Godot 4.8 and Blender. Music: [Dimension](https://creo.bandcamp.com/tr
 
 ## Made with AI
 
-Version 1.0 was vibe coded between 17 and 22 December 2026. Claude (Anthropic) wrote the code and ChatGPT (OpenAI) made most of the art and models, directed through chat, without hand-written code. The idea, the decisions and the play-testing are human. The full story, with what each model did well and badly: [docs/made-with-ai.md](docs/made-with-ai.md).
+Version 1.0 was vibe coded between 17 and 22 December 2026. Claude (Anthropic) wrote the code and ChatGPT (OpenAI) made most of the art and models, directed through chat, without hand-written code. The idea, the decisions and the play-testing are mine. The full story, with what each model did well and badly: [docs/made-with-ai.md](docs/made-with-ai.md).
