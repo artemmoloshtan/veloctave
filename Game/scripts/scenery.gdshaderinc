@@ -29,6 +29,11 @@ uniform bool has_mask = false;
 // its width and rises from the visible bottom of the building to half its height.
 uniform vec3 viz_min = vec3(0.0);
 uniform vec3 viz_size = vec3(0.0);
+// Light strips fixed to the glass (terraced block, AssetLib sets them): centre and half width of
+// each group in the model's space. The windows behind them stay out of the visualiser.
+uniform int strip_count = 0;
+uniform vec4 strips[48];
+uniform float strip_half_h = 0.0;
 // Per-instance distance range (SceneryManager sets it per band): begin, end (0 = none),
 // fade-in width, fade-out width, in metres from the camera to each instance's origin.
 // Outside the range an instance collapses in the vertex stage (no pixels, no pop from a
@@ -65,23 +70,23 @@ float audio_band(float k) {
 	return j == 0 ? q.x : (j == 1 ? q.y : (j == 2 ? q.z : q.w));
 }
 
-// One equaliser column when a facade shows n columns (n = 1, 2, 4, 8 or 16): the loudest of the
-// bands it groups. With a single column the tower plays its own band, so towers still differ.
-float viz_column(float h, float n, float own) {
-	if (n < 1.5) {
-		return audio_band(own);
-	}
-	float per = 16.0 / n;
-	float k0 = clamp(floor(h * n), 0.0, n - 1.0) * per;
-	float m = 0.0;
-	for (float k = 0.0; k < per; k += 1.0) {
-		m = max(m, audio_band(k0 + k));
-	}
-	return m;
+// The music's level at one place across a facade (0 = left, low notes .. 1 = right, high notes).
+// Between two bands it blends, so every column of windows has its own level, not one of 16.
+float viz_level(float h) {
+	float x = clamp(h, 0.0, 1.0) * 16.0 - 0.5;
+	float k = floor(x);
+	return mix(audio_band(clamp(k, 0.0, 15.0)), audio_band(clamp(k + 1.0, 0.0, 15.0)), smoothstep(0.0, 1.0, x - k));
 }
-
 varying vec3 wpos;
 varying vec3 wnorm;
+// This building's own place and size, and the point on it in the model's own space. They must
+// come from the vertex stage: in fragment() MODEL_MATRIX is the MultiMesh node's matrix (the
+// middle of a whole group of towers, unscaled and unturned), not the single tower's. Reading
+// it there put most towers entirely inside one music band, so all their windows pulsed as one.
+varying vec3 lpos;
+varying vec3 lnorm;
+varying flat vec3 inst_org;
+varying flat vec3 inst_scale;
 varying float lod_in;
 varying float lod_out;
 
@@ -89,6 +94,10 @@ void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wnorm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	vec3 org = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+	lpos = VERTEX;
+	lnorm = NORMAL;
+	inst_org = org;
+	inst_scale = vec3(length(MODEL_MATRIX[0].xyz), length(MODEL_MATRIX[1].xyz), length(MODEL_MATRIX[2].xyz));
 	float dd = distance(org, lod_eye);
 	lod_in = lod_range.x <= 0.0 ? 1.0 : (lod_range.z > 0.0 ? clamp((dd - lod_range.x) / lod_range.z, 0.0, 1.0) : step(lod_range.x, dd));
 	lod_out = lod_range.y <= 0.0 ? 1.0 : (lod_range.w > 0.0 ? 1.0 - clamp((dd - lod_range.y) / lod_range.w, 0.0, 1.0) : 1.0 - step(lod_range.y, dd));
@@ -219,7 +228,7 @@ void fragment() {
 	float spec = specular;
 	float metal = metallic;
 	vec3 nrm_w = nw;
-	if (style == 1) {
+	if (style == 1 ) {
 		// Glass you see into, not a mirror. Each window opens onto a room drawn by interior
 		// mapping: the view ray is traced into a 3.8 x 3.8 x 5 m box behind the pane, so back
 		// wall, side walls, floor and ceiling shift with parallax as you fly past. A few rooms
@@ -268,88 +277,88 @@ void fragment() {
 			float thr = 0.1 * district_glow;
 			float pick = 1.0 - smoothstep(thr - 0.004, thr + 0.004, mk.g);
 			pick = mix(thr, pick, sparse) * step(0.001, thr);
-			lit = clamp(mix(mk_avg.b, mk.b, sparse) + pick, 0.0, 1.0);
+			// A lit room ends exactly at its own edge. The mask's soft edge spills a pixel into the
+			// next room, which showed as a thin glowing line beside the visualiser's windows.
+			vec2 rg = vec2(cell.x * 0.5, cell.y);
+			vec2 rc = floor(rg) + 0.5;
+			vec2 rs = sign(rg - rc);
+			vec2 re = clamp((0.5 - abs(rg - rc)) / max(fwidth(rg), vec2(1e-4)), 0.0, 1.0);
+			float own = textureLod(glass_mask, rc * vec2(0.0625, -0.0625), 0.0).b;
+			float beside = textureLod(glass_mask, (rc + vec2(rs.x, 0.0)) * vec2(0.0625, -0.0625), 0.0).b;
+			float above = textureLod(glass_mask, (rc + vec2(0.0, rs.y)) * vec2(0.0625, -0.0625), 0.0).b;
+			float by_default = mix(mk.b, own * max(re.x, beside) * max(re.y, above), smoothstep(2.0, 4.0, px));
+			lit = clamp(mix(mk_avg.b, by_default, sparse) + pick, 0.0, 1.0);
 			vary = mix(mk_avg.a, mk.a, sparse);
 		}
-		// Audio visualiser: one equaliser per facade. Its width is split into the 16 music bands
-		// (low on the left, high on the right, seen from outside); each room column lights from
-		// the building's visible bottom (its base or the cloud tops) up to its band's level,
-		// where full level is half the building's visible height. Up close every room is judged at
-		// its centre so the bars move in whole rooms. As rooms shrink towards a pixel (far away,
-		// or a side seen edge-on near the screen edge) the bars switch to soft edges measured
-		// per pixel instead, so they still read as bars and never turn into one pulsing block.
+		// Audio visualiser: every window is one cell of an equaliser that spans the facade (low
+		// notes on the left, high on the right, seen from outside). A window's column gives it
+		// its place in the spectrum, its floor the level at which it lights; the topmost lit
+		// window of a column brightens in proportion, so windows change one by one. Full level
+		// is half the building's visible height, from where it comes out of the clouds.
+		// Where windows are under about three pixels, cells of 2, 4, 8.. windows take their
+		// place, separately across and up (a side seen edge-on is only squeezed across). Each is
+		// still a cell with its own place, level and dark frame, so no facade ever becomes a
+		// painted block. Rooms that are always lit stay out of it: the bars pass around them, and
+		// they look the same whatever the music does.
 		float viz_bar = 0.0;
 		if (viz_size.y > 0.0) {
-			vec3 c0 = MODEL_MATRIX[0].xyz;
-			vec3 c1 = MODEL_MATRIX[1].xyz;
-			vec3 c2 = MODEL_MATRIX[2].xyz;
-			vec3 org = MODEL_MATRIX[3].xyz;
-			vec3 rc = wpos + tang * ((0.5 - fract(id.x / 2.0 + f.x / 2.0)) * 3.8) + vec3(0.0, (0.5 - f.y) * 3.8, 0.0);
-			vec3 dl = rc - org;
-			vec3 lc = vec3(dot(c0, dl) / dot(c0, c0), dot(c1, dl) / dot(c1, c1), dot(c2, dl) / dot(c2, c2));
-			vec3 nl = vec3(dot(c0, nw) / length(c0), dot(c1, nw) / length(c1), dot(c2, nw) / length(c2));
-			float hx = (lc.x - viz_min.x) / max(viz_size.x, 0.01);
-			float hz = (lc.z - viz_min.z) / max(viz_size.z, 0.01);
+			vec3 nl = normalize(lnorm);
+			vec3 tl = normalize(cross(up, nl) + vec3(1e-4, 0.0, 0.0));
 			bool z_face = abs(nl.z) > abs(nl.x);
-			float hpos = z_face ? (nl.z > 0.0 ? hx : 1.0 - hx) : (nl.x > 0.0 ? 1.0 - hz : hz);
-			float band = clamp(floor(hpos * 16.0), 0.0, 15.0);
-			// The same position for this pixel itself (not its room's centre).
-			vec3 dp = wpos - org;
-			float pxf = (dot(c0, dp) / dot(c0, c0) - viz_min.x) / max(viz_size.x, 0.01);
-			float pzf = (dot(c2, dp) / dot(c2, c2) - viz_min.z) / max(viz_size.z, 0.01);
-			float hpos_p = z_face ? (nl.z > 0.0 ? pxf : 1.0 - pxf) : (nl.x > 0.0 ? 1.0 - pzf : pzf);
-			float base_w = org.y + viz_min.y * length(c1);
-			float height_w = viz_size.y * length(c1);
-			// Bottom: where the building comes out of the clouds. Top: halfway from there to its roof.
+			// Window size in the model's space: masks are laid out there, the plain grid in metres.
+			vec2 rsize = has_mask ? vec2(3.8) : vec2(3.8 / length(tl * inst_scale), 3.8 / inst_scale.y);
+			float base_w = inst_org.y + viz_min.y * inst_scale.y;
+			float height_w = viz_size.y * inst_scale.y;
 			float bottom = max(base_w, cloud_y + 10.0);
-			float top = max(bottom + 0.5 * (base_w + height_w - bottom), bottom + 30.0);
-			float fr = (rc.y - bottom) / (top - bottom);
-			float lvl = audio_band(band);
-			float bar = step(0.0, fr) * step(fr, lvl);
-			float bar_top = bar * step(lvl - 3.8 / (top - bottom), fr);
-			// Soft, per-pixel bar for when rooms are too small to judge one by one. A facade keeps
-			// as many columns as are at least three pixels wide (16, 8, 4, 2 or 1), each the
-			// loudest of the bands it groups, with a one-pixel dark gap between columns, so a far
-			// skyline (the menu view) still reads as an equaliser and never as one lit block.
-			// Far away the bars may climb to three quarters of the tower above the clouds (not
-			// half), so their heights still differ visibly on a skyline seen from a distance.
-			float top_p = mix(bottom + 0.75 * (base_w + height_w - bottom), top, sparse);
-			float fr_p = (wpos.y - bottom) / max(top_p - bottom, 1.0);
-			float wv = max(fwidth(fr_p), 1e-4);
-			float wh = max(fwidth(hpos_p * 16.0), 1e-4);
-			float l2 = log2(clamp(16.0 / (3.0 * wh), 1.0, 16.0));
-			float n0 = exp2(floor(l2));
-			float n1 = min(n0 * 2.0, 16.0);
-			float tower_band = clamp(floor(hash(floor(org.xz * 0.1)) * 16.0), 0.0, 15.0);
-			float hp = clamp(hpos_p, 0.0, 0.9999);
-			float t_n = smoothstep(0.75, 1.0, fract(l2));
-			float bar_p = 0.0;
-			for (int q = 0; q < 2; q++) {
-				float n = q == 0 ? n0 : n1;
-				float lvl_c = viz_column(hp, n, tower_band);
-				float bc = clamp((lvl_c - fr_p) / wv + 0.5, 0.0, 1.0) * clamp(fr_p / wv + 0.5, 0.0, 1.0);
-				float e = fract(hpos_p * n);
-				float gap = n > 1.5 ? clamp(min(e, 1.0 - e) / max(fwidth(hpos_p * n), 1e-4) - 0.5, 0.0, 1.0) : 1.0;
-				bar_p += bc * gap * (q == 0 ? 1.0 - t_n : t_n);
-			}
-			// Lit rooms, not a painted block: each room shows its pane with a dark frame around
-			// it, blurred over a pixel; once a room is under about two pixels the frame fades to
-			// its average share of the room.
-			float ru = fract(cell.x * 0.5);
-			float wu = max(fwidth(cell.x * 0.5), 1e-4);
-			float wr = max(fwidth(cell.y), 1e-4);
-			float pane_u = clamp((ru - 0.12) / wu + 0.5, 0.0, 1.0) * clamp((0.88 - ru) / wu + 0.5, 0.0, 1.0);
-			float pane_v = clamp((f.y - 0.18) / wr + 0.5, 0.0, 1.0) * clamp((0.86 - f.y) / wr + 0.5, 0.0, 1.0);
-			float pane = mix(pane_u * pane_v, 0.76 * 0.68, smoothstep(0.3, 0.6, max(wu, wr)));
-			viz_bar = mix(bar_p * pane, bar, sparse);
-			// Only towers that rise well clear of the clouds carry a visualiser. On a low block
-			// (the terraces by the start) the 30 m minimum band covered the whole visible
-			// facade, so every window pulsed with the music at once.
 			float clear_h = base_w + height_w - bottom;
-			viz_bar *= smoothstep(70.0, 110.0, clear_h);
-			bar_top *= step(110.0, clear_h);
-			lit = max(lit * 0.55, viz_bar * 0.85);
-			vary = mix(vary, 1.0, bar_top * sparse);
+			// Far away the bars may climb to three quarters of the tower above the clouds (not
+			// half), so their heights still differ visibly on a skyline.
+			float span = max(mix(0.75, 0.5, sparse) * clear_h, 30.0);
+			vec2 g = vec2(cell.x * 0.5, cell.y);
+			vec2 gw = max(fwidth(g), vec2(1e-4));
+			vec2 oct = clamp(log2(gw * 3.0), vec2(0.0), vec2(6.0));
+			vec2 oct_t = smoothstep(vec2(0.75), vec2(1.0), fract(oct));
+			float bar_top = 0.0;
+			float viz_cover = 0.0;
+			for (int q = 0; q < 4; q++) {
+				vec2 hi = vec2(float(q % 2), float(q / 2));
+				vec2 wq = mix(1.0 - oct_t, oct_t, hi);
+				float weight = wq.x * wq.y;
+				if (weight <= 0.0) {
+					continue;
+				}
+				vec2 size = exp2(floor(oct) + hi);   // windows per cell
+				vec2 e = fract(g / size);
+				vec2 ew = gw / size;
+				// The cell's centre on the facade: its place in the spectrum and its height.
+				vec2 off = (0.5 - e) * size * rsize;
+				vec3 lc = lpos + tl * off.x + up * off.y;
+				vec2 hv = (lc.xz - viz_min.xz) / max(viz_size.xz, vec2(0.01));
+				float h = z_face ? (nl.z > 0.0 ? hv.x : 1.0 - hv.x) : (nl.x > 0.0 ? 1.0 - hv.y : hv.y);
+				float rows = span / (size.y * rsize.y * inst_scale.y);   // cells in a full bar
+				float row = (inst_org.y + lc.y * inst_scale.y - bottom) / span * rows;
+				float on = clamp(viz_level(h) * rows - (row - 0.5), 0.0, 1.0) * step(-0.5, row);
+				// Dark frame around each cell, blurred over a pixel, thinner up close.
+				vec2 fm = mix(vec2(0.12, 0.15), vec2(0.07, 0.09), detail);
+				vec2 pa = clamp((e - fm) / ew + 0.5, 0.0, 1.0) * clamp((1.0 - fm - e) / ew + 0.5, 0.0, 1.0);
+				for (int s = 0; s < strip_count; s++) {
+					vec3 to = strips[s].xyz - lc;
+					if (abs(dot(to, nl)) < 1.0 && abs(dot(to, tl)) < strips[s].w + 0.4 * size.x * rsize.x
+						&& abs(to.y) < strip_half_h + 0.4 * size.y * rsize.y) {
+						on = 0.0;
+					}
+				}
+				viz_bar += weight * on * pa.x * pa.y;
+				viz_cover += weight * on;
+				bar_top += weight * on * step(viz_level(h) * rows, row + 1.0);
+			}
+			// Only towers that rise clear of the clouds carry a visualiser.
+			float clear = smoothstep(70.0, 110.0, clear_h);
+			float free = clear * (1.0 - lit);
+			viz_bar *= free;
+			lit = lit * 0.55 + viz_bar * 0.85;
+			vary = mix(vary, mix(0.5, hash(room + 8.1), sparse), clamp(viz_cover * free, 0.0, 1.0));
+			vary = mix(vary, 1.0, bar_top * free * sparse);
 		}
 		// Ray into the room, in room space (x along the facade, y up, z into the building).
 		vec3 d = vec3(dot(v, tang), v.y, dot(v, -nw));
@@ -389,7 +398,7 @@ void fragment() {
 		interior = mix(avg, interior, detail);
 		float p_lit = has_mask ? lit : clamp(window_bands * (0.06 + 0.05 * district_glow), 0.0, 1.0)
 			* clamp(0.55 + 0.3 * district_glow, 0.0, 1.0);
-		p_lit = max(p_lit * 0.55, viz_bar * 0.85);
+		p_lit = has_mask ? mix(lit, viz_bar * 0.85, 0.45) : p_lit * 0.55 + viz_bar * 0.85;
 		vec3 mean_room = mix(vec3(0.012, 0.014, 0.02), window_color * 0.6 * (1.0 + district_glow), p_lit);
 		interior = mix(mean_room, interior, sparse);
 		float fres = pow(1.0 - clamp(dot(-v, nw), 0.0, 1.0), 5.0);
